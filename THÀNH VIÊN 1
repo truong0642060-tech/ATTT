@@ -21,9 +21,72 @@ Người bệnh :
  Cơ quan quản lý nhà nước (Bộ Y tế, cơ quan quản lý dữ liệu cá nhân/an toàn thông tin):
    - Giám sát tuân thủ quy định về hồ sơ bệnh án điện tử, bảo vệ dữ liệu cá nhân và báo cáo sự cố theo quy định hiện hành.
 
-2. Bảng phân loại tài sản thông tin (MH-01 – tối thiểu 10 tài sản)
+2. Bảng phân loại tài sản thông tin (MH-01 – tối thiểu 10 tài sản) ̣
+
  + Tiêu chí phân loại mức nhạy cảm & giá trị
 Mức nhạy cảm (Cao / Trung bình / Thấp): Căn cứ vào mức độ xâm hại quyền riêng tư cá nhân, tác động an toàn sinh mạng người bệnh, nguy cơ lạm dụng nội bộ và tính pháp lý/điều tra.
 Giá trị (Rất cao / Cao / Trung bình): Căn cứ vào vai trò thiết yếu đối với điều trị lâm sàng, duy trì hoạt động bệnh viện (~80.000 hồ sơ, 500 nhân sự) và chi phí/hậu quả khi gián đoạn hoặc sai lệch.
 Thời hạn bảo vệ: Áp dụng xuyên suốt vòng đời lưu trữ theo quy định chuyên ngành y tế, lưu trữ hồ sơ/nhật ký/sao lưu và thời gian duy trì kiểm soát truy cập/mã hóa.
+BẢNG ĐƯỢC ĐÍNH KÈM ( file word ) .
 
+3. Mô hình luồng dữ liệu DFD (MH-02)
+MÔ HÌNH ĐƯỢC ĐÍNH KÈM ( draw.io ) 
+
+  Các ranh giới tin cậy (Trust Boundaries)
+TB-1 (Vành đai ngoài & kết nối từ xa): Phân tách mạng công cộng/mạng ngoài (bác sĩ trực cấp cứu từ xa, thiết bị di động) với mạng bệnh viện.
+TB-2 (Vùng ứng dụng & xác thực): Phân tách lớp giao diện/người dùng với dịch vụ xác thực trung tâm và máy chủ ứng dụng EMR.
+TB-3 (Vùng dữ liệu lõi, nhật ký & sao lưu): Cô lập chặt CSDL lâm sàng, kho nhật ký truy cập và kho sao lưu khỏi vùng ứng dụng thông thường.
+
+Thứ tự luồng dữ liệu chuẩn (luồng vận hành & sự cố)
+Luồng 1 (Gửi yêu cầu đăng nhập/phiên): Người dùng (nội bộ / tablet / từ xa) gửi thông tin định danh & phiên tới Dịch vụ Xác thực (vượt qua TB-1 / TB-2). (Điểm gãy ở sự cố 45 phút).
+
+Luồng 2 (Phản hồi token/quyền truy cập): Dịch vụ Xác thực trả kết quả xác thực và thông tin vai trò về cho Ứng dụng EMR và Người dùng.
+
+Luồng 3 (Yêu cầu đọc/ghi hồ sơ lâm sàng): Người dùng (bác sĩ xem dị ứng thuốc, hoặc điều dưỡng DD_DEMO_12 mở hồ sơ) gửi yêu cầu tra cứu/cập nhật tới Ứng dụng EMR (vượt qua TB-2).
+
+Luồng 4 (Truy vấn & cập nhật dữ liệu): Ứng dụng EMR thực hiện đọc/ghi dữ liệu bệnh án (định danh, chẩn đoán, dị ứng, đơn thuốc, xét nghiệm) với CSDL EMR (vượt qua TB-3).
+
+Luồng 5 (Trả dữ liệu nghiệp vụ): CSDL EMR trả dữ liệu cho Ứng dụng EMR để hiển thị cho Người dùng.
+
+Luồng 6 (Ghi nhật ký truy cập): Dịch vụ Xác thực và Ứng dụng EMR gửi sự kiện truy cập (hiện chỉ có tài khoản và thời điểm, chưa có lý do) vào Kho Nhật ký truy cập (vượt qua TB-3).
+
+Luồng 7 (Sao lưu định kỳ): Tiến trình sao lưu đọc dữ liệu từ CSDL EMR (và cấu hình/nhật ký liên quan) để ghi sang Kho Bản sao lưu trong TB-3.
+
+4. Phân tích CIA, tách bằng chứng, giả định và nội dung cần xác minh (MH-03)
+Phân tích cân bằng C – I – A trong bối cảnh sự cố
+Tính sẵn sàng (Availability): 
+- Bị ảnh hưởng trực tiếp khi dịch vụ xác thực trung tâm ngừng 45 phút vào buổi tối và thiếu cơ chế truy cập khẩn cấp có giám sát, khiến bác sĩ không mở được hồ sơ dị ứng thuốc khi trực cấp cứu.
+Tính bí mật (Confidentiality): 
+- Bị đe dọa khi tài khoản điều dưỡng xem nhiều hồ sơ ngoài khoa phụ trách do phân quyền đọc rộng hơn phạm vi khoa, đồng thời chưa loại trừ được nguy cơ sao chép/trích xuất dữ liệu.
+Tính toàn vẹn (Integrity): 
+- Bị thách thức ở cả dữ liệu vận hành và dữ liệu kiểm toán: nếu nhân viên xoay xở bằng ghi chép tạm/dùng chung tài khoản lúc mất xác thực, dữ liệu nhập bù dễ sai lệch; đồng thời nhật ký thiếu trường lý do truy cập làm giảm tính đầy đủ/đủ chứng cứ của hồ sơ giám sát.
+
+Tách biệt: Bằng chứng – Giả định – Nội dung cần xác minh
+ - Bằng chứng (từ sự cố):
+Xác thực trung tâm ngừng 45 phút vào buổi tối; bác sĩ không mở được hồ sơ dị ứng thuốc.
+Sau phục hồi, tài khoản điều dưỡng xem nhiều hồ sơ ngoài khoa phụ trách.
+Nhật ký mới ghi tài khoản và thời điểm, chưa ghi lý do truy cập.
+
+Giả định (để phân tích rủi ro):
+Hồ sơ xem ngoài khoa thuộc nhóm nhạy cảm (định danh, chẩn đoán, dị ứng, đơn thuốc, xét nghiệm).
+Truy cập từ xa khi trực cấp cứu có kênh truyền kiểm soát và quản lý thiết bị ở mức cơ bản.
+Bản sao lưu chạy theo lịch nhưng chưa rõ mức cô lập và kiểm thử phục hồi.
+
+Nội dung cần xác minh:
+Có sao chép, xuất file, in ấn, chụp màn hình hoặc truyền dữ liệu ra ngoài từ tài khoản điều dưỡng không.
+Các hồ sơ ngoài khoa có gắn với điều chuyển/hỗ trợ hợp lệ trong ca tối không.
+Nguyên nhân gốc rễ khiến xác thực ngừng 45 phút (lỗi cấu hình, quá tải, mạng, treo dịch vụ hay tấn công).
+Phạm vi quyền đọc thực tế của điều dưỡng và các vai trò khác.
+
+5. Phân tích hậu quả theo nhóm đối tượng
+Người bệnh (BN_DEMO_...): Nguy cơ chậm trễ/sai sót điều trị cấp cứu (đặc biệt khi thiếu thông tin dị ứng thuốc); xâm phạm quyền riêng tư, kỳ thị hoặc lạm dụng dữ liệu nếu lộ lọt.
+Bệnh viện Hòa Bình: Giảm an toàn khám chữa bệnh, giảm uy tín, phát sinh khiếu nại/tranh chấp pháp lý và chi phí điều tra, khắc phục.
+Nhân viên (Bác sĩ, điều dưỡng, IT): Bác sĩ/điều dưỡng chịu áp lực và rủi ro sai sót khi thiếu quy trình khẩn cấp; nhân sự liên quan dễ vướng nghi ngờ nếu thiếu nhật ký lý do; IT quá tải khi truy vết thiếu dữ liệu.
+Cơ quan quản lý: Lộ lỗ hổng quản trị truy cập, tính sẵn sàng và bảo vệ dữ liệu cá nhân; có thể dẫn đến thanh tra, yêu cầu khắc phục hoặc chế tài theo quy định.
+
+6. Phân biệt các khái niệm
+ Khái niệm	Trọng tâm	Áp dụng tại Bệnh viện Hòa Bình
++ An toàn thông tin	Bảo vệ thông tin (mọi dạng) theo C – I – A qua con người, quy trình, công nghệ.	Dự phòng xác thực (A), phân quyền/ghi log đầy đủ (C/I), quy trình break-glass, đào tạo nhân viên.
++ An ninh mạng	Bảo vệ hệ thống, mạng, thiết bị và dịch vụ số trước mối đe dọa/tấn công mạng.	Bảo vệ cổng truy cập từ xa trực cấp cứu, máy tính bảng, mạng nội bộ và máy chủ xác thực/CSDL.
++ An toàn dữ liệu	Bảo vệ trực tiếp dữ liệu (phân quyền, mã hóa, chống rò rỉ/sao chép, sao lưu, toàn vẹn).	Siết quyền đọc ngoài khoa, thêm lý do vào nhật ký, hạn chế sao chép/xuất dữ liệu, bảo vệ backup (~80.000 hồ sơ).
++ Quyền riêng tư	Quyền kiểm soát việc thu thập, dùng, tiết lộ và truy cập dữ liệu cá nhân.	Đảm bảo dữ liệu bệnh nhân chỉ được truy cập đúng mục đích, đúng thẩm quyền và minh bạch.
