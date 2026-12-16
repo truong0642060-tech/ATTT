@@ -1,0 +1,29 @@
+ 1. Phân tích bối cảnh và các bên liên quan
+- Bối cảnh vận hành và sự cố
++Phạm vi hệ thống: Hệ thống hồ sơ bệnh án điện tử (EMR/EHR) phục vụ khoảng 500 nhân viên và ~80.000 hồ sơ bệnh nhân.
++Người dùng truy cập qua mạng nội bộ, máy tính bảng và kết nối từ xa (đặc biệt khi trực cấp cứu).
++Sự cố 1 (Ngừng xác thực trung tâm 45 phút vào buổi tối): Dịch vụ xác thực trung tâm là điểm phụ thuộc chung (Single Point of Failure). 
++Khi ngừng hoạt động, bác sĩ không mở được hồ sơ dị ứng thuốc, trong khi hệ thống chưa có cơ chế truy cập khẩn cấp được giám sát (Break-glass).
++Sự cố 2 (Truy cập bất thường ngoài khoa): Sau khi phục hồi, kỹ thuật phát hiện một tài khoản điều dưỡng giả lập (DD_DEMO_12) xem nhiều hồ sơ ngoài khoa phụ trách. 
++Quyền đọc hiện rộng hơn phạm vi khoa, nhật ký mới ghi tài khoản và thời điểm (thiếu lý do truy cập), và chưa xác định được có sao chép dữ liệu hay không.
+
+Các bên liên quan  
+Người bệnh :
+ - Chủ thể dữ liệu; chịu ảnh hưởng trực tiếp về an toàn lâm sàng (nguy cơ phản ứng dị ứng thuốc nếu thiếu thông tin) và quyền riêng tư.
+ Bác sĩ & Điều dưỡng /Nhân viên trực ca:
+ - Người dùng nghiệp vụ trực tiếp; cần truy cập nhanh, an toàn theo đúng vai trò/khoa và cần quy trình khẩn cấp rõ ràng để tránh sai sót hoặc hiểu lầm trách nhiệm.
+ Ban Giám đốc Bệnh viện:
+  - Chịu trách nhiệm điều hành, quản trị rủi ro tổng thể, quyết định đầu tư/chính sách và xử lý kỷ luật/pháp lý nội bộ.
+ Bộ phận Công nghệ thông tin & An toàn thông tin (IT/SecOps):
+  - Vận hành xác thực, ứng dụng, CSDL, sao lưu, giám sát nhật ký và điều tra sự cố kỹ thuật.
+ Điều dưỡng trưởng / Trưởng khoa lâm sàng:
+   - Quản lý phân công nhân sự, xác minh tính hợp lệ của việc hỗ trợ/chăm sóc bệnh nhân ngoài khoa.
+ Cơ quan quản lý nhà nước (Bộ Y tế, cơ quan quản lý dữ liệu cá nhân/an toàn thông tin):
+   - Giám sát tuân thủ quy định về hồ sơ bệnh án điện tử, bảo vệ dữ liệu cá nhân và báo cáo sự cố theo quy định hiện hành.
+
+2. Bảng phân loại tài sản thông tin (MH-01 – tối thiểu 10 tài sản)
+ + Tiêu chí phân loại mức nhạy cảm & giá trị
+Mức nhạy cảm (Cao / Trung bình / Thấp): Căn cứ vào mức độ xâm hại quyền riêng tư cá nhân, tác động an toàn sinh mạng người bệnh, nguy cơ lạm dụng nội bộ và tính pháp lý/điều tra.
+Giá trị (Rất cao / Cao / Trung bình): Căn cứ vào vai trò thiết yếu đối với điều trị lâm sàng, duy trì hoạt động bệnh viện (~80.000 hồ sơ, 500 nhân sự) và chi phí/hậu quả khi gián đoạn hoặc sai lệch.
+Thời hạn bảo vệ: Áp dụng xuyên suốt vòng đời lưu trữ theo quy định chuyên ngành y tế, lưu trữ hồ sơ/nhật ký/sao lưu và thời gian duy trì kiểm soát truy cập/mã hóa.
+
