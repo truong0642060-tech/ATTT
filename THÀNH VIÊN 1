@@ -40,7 +40,7 @@ TB-3 (Vùng dữ liệu lõi, nhật ký & sao lưu): Cô lập chặt CSDL lâm
 Thứ tự luồng dữ liệu chuẩn (luồng vận hành & sự cố)
 Luồng 1 (Gửi yêu cầu đăng nhập/phiên): Người dùng (nội bộ / tablet / từ xa) gửi thông tin định danh & phiên tới Dịch vụ Xác thực (vượt qua TB-1 / TB-2). (Điểm gãy ở sự cố 45 phút).
 
-Luồng 2 (Phản hồi token/quyền truy cập): Dịch vụ Xác thực trả kết quả xác thực và thông tin vai trò về cho Ứng dụng EMR và Người dùng.
+Luồng 2 (Phản hồi xác thực và quyền truy cập): Dịch vụ Xác thực trả kết quả xác thực và thông tin vai trò về cho Ứng dụng EMR và Người dùng.
 
 Luồng 3 (Yêu cầu đọc/ghi hồ sơ lâm sàng): Người dùng (bác sĩ xem dị ứng thuốc, hoặc điều dưỡng DD_DEMO_12 mở hồ sơ) gửi yêu cầu tra cứu/cập nhật tới Ứng dụng EMR (vượt qua TB-2).
 
