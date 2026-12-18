@@ -1,0 +1,53 @@
+test_01_valid_request (test_break_glass.TestBreakGlass.test_01_valid_request) ... ok
+test_02_missing_patient (test_break_glass.TestBreakGlass.test_02_missing_patient) ... ok
+test_03_missing_reason (test_break_glass.TestBreakGlass.test_03_missing_reason) ... ok
+test_04_lr5_without_note (test_break_glass.TestBreakGlass.test_04_lr5_without_note) ... ok
+test_05_lr5_with_note (test_break_glass.TestBreakGlass.test_05_lr5_with_note) ... ok
+test_06_primary_idp (test_break_glass.TestBreakGlass.test_06_primary_idp) ... ok
+test_07_backup_idp (test_break_glass.TestBreakGlass.test_07_backup_idp) ... ok
+test_08_both_idps_unavailable (test_break_glass.TestBreakGlass.test_08_both_idps_unavailable) ... ok
+test_09_mfa_timeout (test_break_glass.TestBreakGlass.test_09_mfa_timeout) ... ok
+test_10_incorrect_mfa (test_break_glass.TestBreakGlass.test_10_incorrect_mfa) ... ok
+test_11_third_failed_attempt (test_break_glass.TestBreakGlass.test_11_third_failed_attempt) ... ok
+test_12_valid_approval (test_break_glass.TestBreakGlass.test_12_valid_approval) ... ok
+test_13_self_approval (test_break_glass.TestBreakGlass.test_13_self_approval) ... ok
+test_14_same_department (test_break_glass.TestBreakGlass.test_14_same_department) ... ok
+test_15_waiting_119_seconds (test_break_glass.TestBreakGlass.test_15_waiting_119_seconds) ... ok
+test_16_waiting_120_seconds (test_break_glass.TestBreakGlass.test_16_waiting_120_seconds) ... ok
+test_17_explicit_rejection (test_break_glass.TestBreakGlass.test_17_explicit_rejection) ... ok
+test_18_grant_permission (test_break_glass.TestBreakGlass.test_18_grant_permission) ... ok
+test_19_without_approval (test_break_glass.TestBreakGlass.test_19_without_approval) ... ok
+test_20_invalid_duration (test_break_glass.TestBreakGlass.test_20_invalid_duration) ... ok
+test_21_correct_patient (test_break_glass.TestBreakGlass.test_21_correct_patient) ... ok
+test_22_wrong_patient (test_break_glass.TestBreakGlass.test_22_wrong_patient) ... ok
+test_23_wrong_user (test_break_glass.TestBreakGlass.test_23_wrong_user) ... ok
+test_24_before_expiration (test_break_glass.TestBreakGlass.test_24_before_expiration) ... ok
+test_25_at_expiration (test_break_glass.TestBreakGlass.test_25_at_expiration) ... ok
+test_26_revoked_permission (test_break_glass.TestBreakGlass.test_26_revoked_permission) ... ok
+test_27_granted_log (test_break_glass.TestBreakGlass.test_27_granted_log) ... ok
+test_28_denied_log (test_break_glass.TestBreakGlass.test_28_denied_log) ... ok
+test_29_log_count (test_break_glass.TestBreakGlass.test_29_log_count) ... ok
+test_30_alert_within_deadline (test_break_glass.TestBreakGlass.test_30_alert_within_deadline) ... ok
+test_31_alert_at_deadline (test_break_glass.TestBreakGlass.test_31_alert_at_deadline) ... ok
+test_32_late_alert (test_break_glass.TestBreakGlass.test_32_late_alert) ... ok
+test_33_valid_review (test_break_glass.TestBreakGlass.test_33_valid_review) ... ok
+test_34_review_at_deadline (test_break_glass.TestBreakGlass.test_34_review_at_deadline) ... ok
+test_35_late_review (test_break_glass.TestBreakGlass.test_35_late_review) ... ok
+test_36_unjustified_access (test_break_glass.TestBreakGlass.test_36_unjustified_access) ... ok
+test_37_self_review (test_break_glass.TestBreakGlass.test_37_self_review) ... ok
+test_38_missing_review_note (test_break_glass.TestBreakGlass.test_38_missing_review_note) ... ok
+test_39_successful_request (test_break_glass.TestBreakGlass.test_39_successful_request) ... ok
+test_40_missing_reason (test_break_glass.TestBreakGlass.test_40_missing_reason) ... ok
+test_41_mfa_failure (test_break_glass.TestBreakGlass.test_41_mfa_failure) ... ok
+test_42_primary_idp_outage (test_break_glass.TestBreakGlass.test_42_primary_idp_outage) ... ok
+test_43_rejected_request (test_break_glass.TestBreakGlass.test_43_rejected_request) ... ok
+test_44_permitted_patient (test_break_glass.TestBreakGlass.test_44_permitted_patient) ... ok
+test_45_outside_scope (test_break_glass.TestBreakGlass.test_45_outside_scope) ... ok
+test_46_expired_permission (test_break_glass.TestBreakGlass.test_46_expired_permission) ... ok
+test_47_security_alert (test_break_glass.TestBreakGlass.test_47_security_alert) ... ok
+test_48_post_review (test_break_glass.TestBreakGlass.test_48_post_review) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 0.001s
+
+OK
